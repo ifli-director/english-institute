@@ -5,11 +5,11 @@ import { COURSE } from "@/lib/site";
 
 export default function HeroSection({ onEnrollClick }) {
   return (
-    <section id="top" className="relative min-h-[720px] overflow-hidden bg-brand-blue-dark pt-20 text-white">
+    <section id="top" className="relative min-h-[45rem] overflow-hidden bg-brand-blue-dark pt-20 text-white">
       <Image src="/photo_2026-03-03_17-25-24.jpg" alt="The London skyline at sunset" fill priority sizes="100vw" className="object-cover object-center opacity-45" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,24,69,.98)_0%,rgba(1,33,105,.88)_52%,rgba(1,33,105,.35)_100%)]" />
       <div className="absolute inset-y-0 right-[13%] hidden w-px rotate-[18deg] bg-white/25 lg:block" />
-      <div className="relative mx-auto grid min-h-[640px] max-w-7xl items-center px-5 py-16 lg:grid-cols-[1.05fr_.95fr] lg:px-8">
+      <div className="relative mx-auto grid min-h-[40rem] max-w-[76rem] items-center px-5 py-16 lg:grid-cols-[1.05fr_.95fr] lg:px-8">
         <div className="max-w-3xl">
           <p className="mb-6 inline-flex rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold backdrop-blur">Next cohort · {COURSE.displayDates}</p>
           <h1 className="max-w-3xl text-5xl font-extrabold leading-[1.02] tracking-[-0.05em] sm:text-6xl lg:text-7xl">English that works in real life.</h1>
@@ -22,7 +22,7 @@ export default function HeroSection({ onEnrollClick }) {
         </div>
       </div>
       <div className="relative border-t border-white/15 bg-brand-blue/90">
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-5 sm:grid-cols-4 lg:px-8">
+        <dl className="mx-auto grid max-w-[76rem] grid-cols-2 gap-px px-5 sm:grid-cols-4 lg:px-8">
           {[
             [CalendarDays, COURSE.duration, COURSE.schedule],
             [Clock3, `${COURSE.liveHours} live hours`, "One hour each weekday"],

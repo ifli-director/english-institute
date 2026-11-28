@@ -10,7 +10,7 @@ const benefits = [
 export default function BenefitsSection() {
   return (
     <section id="benefits" className="bg-brand-red px-5 py-20 text-white sm:py-24 lg:px-8">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <div className="grid gap-6 border-b border-white/25 pb-10 lg:grid-cols-2 lg:items-end">
           <h2 className="max-w-3xl text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl">A clear path from knowing English to using it.</h2>
           <p className="max-w-xl text-white/85 lg:justify-self-end">The same structured routine every weekday helps you keep momentum, while recordings give you room to learn at your own pace.</p>

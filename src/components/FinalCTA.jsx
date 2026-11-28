@@ -4,7 +4,7 @@ import { COURSE, ENROLL_URL } from "@/lib/site";
 export default function FinalCTASection() {
   return (
     <section className="bg-brand-red px-5 py-20 text-white sm:py-24 lg:px-8">
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
           <p className="font-bold text-white/80">Next cohort · {COURSE.displayDates}</p>
           <h2 className="mt-3 max-w-4xl text-4xl font-extrabold tracking-[-0.04em] sm:text-6xl">Make English part of your weekday.</h2>

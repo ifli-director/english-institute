@@ -13,9 +13,9 @@ const details = [
 export default function AboutProgram() {
   return (
     <section id="about" className="bg-white px-5 py-20 sm:py-24 lg:px-8">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <div className="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
-          <div className="relative min-h-[420px] overflow-hidden rounded-[2rem] bg-brand-blue sm:min-h-[560px]">
+          <div className="relative min-h-[26.25rem] overflow-hidden rounded-[2rem] bg-brand-blue sm:min-h-[35rem]">
             <Image src="/photo_2026-03-03_17-25-20.jpg" alt="Tower Bridge in London, representing the English-speaking world" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             <div className="absolute inset-x-5 bottom-5 rounded-2xl bg-brand-blue-dark/95 p-5 text-white backdrop-blur sm:inset-x-8 sm:bottom-8 sm:p-7">
               <p className="text-3xl font-extrabold">30+ years</p>

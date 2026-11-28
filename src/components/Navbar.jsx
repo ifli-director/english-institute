@@ -34,7 +34,7 @@ export default function Navbar({ onEnrollClick }) {
   const goTo = (href) => { setOpen(false); document.querySelector(href)?.scrollIntoView({ behavior: "smooth" }); };
   return (
     <nav className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${scrolled || open ? "border-white/10 bg-brand-blue-dark/95 backdrop-blur" : "border-transparent bg-brand-blue-dark/30"}`} aria-label="Main navigation">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-[76rem] items-center justify-between px-5 lg:px-8">
         <a href="#top" aria-label="IFLI Languages home"><BrandLogo light compact /></a>
         <div className="hidden items-center gap-7 lg:flex">
           {links.map((link) => <button key={link.href} onClick={() => goTo(link.href)} className={`relative py-2 text-sm font-semibold transition-colors hover:text-white ${active === link.href ? "text-white after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-brand-red" : "text-white/80"}`}>{link.label}</button>)}
