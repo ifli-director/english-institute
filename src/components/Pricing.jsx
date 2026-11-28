@@ -1,123 +1,363 @@
 "use client";
-import { Check, Crown, MessageCircle, ShieldCheck, Sparkles, X, Zap } from "lucide-react";
-import { COURSE, SAMPLE_CLASSROOM_URL } from "@/lib/site";
+import {
+  Check,
+  X,
+  Sparkles,
+  Crown,
+  Zap,
+  MessageCircle,
+  Calendar,
+  ShieldCheck,
+} from "lucide-react";
+import { motion, useInView } from "framer-motion";
+import { useRef, useState } from "react";
+import { getNextCourseLabel } from "@/lib/courses";
 
-const plans = [
-  {
-    key: "free",
-    name: "Free Taster",
-    price: "Free",
-    subtitle: "All levels • No payment needed",
-    description: "Get a feel for IFLI and take your first steps",
-    icon: Zap,
-    cta: "Get Started",
-    href: SAMPLE_CLASSROOM_URL,
-    features: [
-      { name: "Level assessment & feedback", included: true },
-      { name: "Sample Google Classroom", included: true },
-      { name: "Sample class recordings", included: true },
-      { name: "Sample digital library", included: true },
-      { name: "WhatsApp Community", included: true },
-    ],
+const CLASSROOM_URL = "https://classroom.google.com/c/ODQ3MDQyNzg1MzMw?cjc=3jlexck4";
+
+const fadeInUp = {
+  initial: { opacity: 0, y: 60 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-100px" },
+  transition: { duration: 0.6, ease: "easeOut" },
+};
+
+const staggerItem = (index) => ({
+  initial: { opacity: 0, y: 40, scale: 0.95 },
+  whileInView: { opacity: 1, y: 0, scale: 1 },
+  viewport: { once: true, margin: "-100px" },
+  transition: {
+    duration: 0.5,
+    delay: index * 0.15,
+    ease: "easeOut",
   },
-  {
-    key: "full",
-    name: "Full Experience",
-    price: `€${COURSE.onlinePrice}`,
-    subtitle: "All levels • 1 year access",
-    description: "The complete online live learning experience",
-    icon: MessageCircle,
-    cta: "Enrol Now",
-    popular: true,
-    features: [
-      { name: "Level assessment & feedback", included: true },
-      { name: "50hs of live online sessions", included: true },
-      { name: "50hs of session recordings", included: true },
-      { name: "Full Digital Library", included: true },
-      { name: "Exclusive WhatsApp Community", included: true },
-      { name: "Additional 1-1 support included", included: false },
-    ],
-  },
-  {
-    key: "premium",
-    name: "Premium Experience",
-    price: `€${COURSE.premiumPrice}`,
-    subtitle: "All levels • 1 year access",
-    description: "Maximum results with 1-on-1 support",
-    icon: Crown,
-    cta: "Go Premium",
-    features: [
-      { name: "Level assessment & feedback", included: true },
-      { name: "50hs of live online sessions", included: true },
-      { name: "50hs of session recordings", included: true },
-      { name: "Full Digital Library", included: true },
-      { name: "Exclusive WhatsApp Community", included: true },
-      { name: "Additional 1-1 support included*", included: true, note: "*4 × 30-min or 2 × 1-hour private sessions included" },
-    ],
-  },
-];
+});
 
 export default function PricingSection({ onSelectPlan }) {
-  return (
-    <section id="pricing" className="bg-brand-blue-dark px-5 py-20 text-white sm:py-24 lg:px-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="text-center">
-          <p className="inline-flex flex-col items-center gap-1 rounded-full bg-brand-red px-5 py-2 text-sm font-bold text-white sm:flex-row sm:gap-2">
-            <span className="inline-flex items-center gap-2"><Sparkles className="size-4" aria-hidden="true" />Limited Seats Available</span>
-            <span className="hidden sm:inline" aria-hidden="true">-</span>
-            <span>{COURSE.displayDates}</span>
-          </p>
-          <h2 className="mt-6 text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl">Choose Your Learning Path</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/75">Paid plans include 1 year access to materials.</p>
-        </div>
+  const sectionRef = useRef(null);
+  const [hoveredPlan, setHoveredPlan] = useState(null);
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {plans.map((plan) => {
-            const Icon = plan.icon;
-            const button = `relative mt-auto inline-flex min-h-12 w-full items-center justify-center rounded-full px-5 font-bold text-white transition-colors ${plan.popular ? "bg-brand-red hover:bg-brand-red-dark" : "bg-brand-blue hover:bg-brand-blue-dark"}`;
+  const plans = [
+    {
+      name: "Free Taster",
+      price: "Free",
+      subtitle: "All levels • No payment needed",
+      description: "Get a feel for IFLI and take your first steps",
+      icon: Zap,
+      iconColor: "from-blue-400 to-blue-600",
+      features: [
+        { name: "Level assessment & feedback", included: true },
+        { name: "Sample Google Classroom", included: true },
+        { name: "Sample class recordings", included: true },
+        { name: "Sample digital library", included: true },
+        { name: "WhatsApp Community", included: true },
+      ],
+      cta: "Get Started",
+      href: CLASSROOM_URL,
+      featured: false,
+      gradient: "from-blue-500 to-cyan-500",
+    },
+    {
+      name: "Full Experience",
+      price: "€345",
+      subtitle: "All levels • 1 year access",
+      description: "The complete online live learning experience",
+      icon: MessageCircle,
+      iconColor: "from-orange-400 to-orange-600",
+      features: [
+        { name: "Level assessment & feedback", included: true },
+        { name: "50hs of live online sessions", included: true },
+        { name: "50hs of session recordings", included: true },
+        { name: "Full Digital Library", included: true },
+        { name: "Exclusive WhatsApp Community", included: true },
+        { name: "Additional 1-1 support included", included: false },
+      ],
+      cta: "Enrol Now",
+      featured: true,
+      badge: "Most Popular",
+      gradient: "from-orange-400 to-red-500",
+    },
+    {
+      name: "Premium Experience",
+      price: "€395",
+      subtitle: "All levels • 1 year access",
+      description: "Maximum results with 1-on-1 support",
+      icon: Crown,
+      iconColor: "from-purple-400 to-purple-600",
+      features: [
+        { name: "Level assessment & feedback", included: true },
+        { name: "50hs of live online sessions", included: true },
+        { name: "50hs of session recordings", included: true },
+        { name: "Full Digital Library", included: true },
+        { name: "Exclusive WhatsApp Community", included: true },
+        { name: "Additional 1-1 support included*", included: true, note: "*4 × 30-min or 2 × 1-hour private sessions included" },
+      ],
+      cta: "Go Premium",
+      featured: false,
+      seatsLeft: 8,
+      gradient: "from-purple-500 to-pink-500",
+    },
+  ];
+
+  return (
+    <section
+      ref={sectionRef}
+      id="pricing"
+      className="relative py-16 md:py-24 px-6 bg-[#E8EEF8] text-[#012169] overflow-hidden"
+      data-testid="section-pricing"
+    >
+      <div className="absolute inset-x-0 top-0 h-2 bg-[#012169]" />
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div
+          className="absolute top-20 right-10 w-96 h-96 bg-white/60 rounded-full blur-3xl"
+          animate={{
+            scale: [1, 1.2, 1],
+            x: [0, 30, 0],
+          }}
+          transition={{ duration: 8, repeat: Infinity }}
+        />
+        <motion.div
+          className="absolute bottom-20 left-10 w-72 h-72 bg-[#CE1124]/10 rounded-full blur-3xl"
+          animate={{
+            scale: [1, 1.3, 1],
+            x: [0, -40, 0],
+          }}
+          transition={{ duration: 10, repeat: Infinity }}
+        />
+      </div>
+
+      <div className="max-w-6xl mx-auto relative z-10">
+        {/* Header Section */}
+        <motion.div className="text-center mb-16" {...fadeInUp}>
+          <motion.div
+            className="inline-flex items-center gap-2 px-5 py-2 bg-[#CE1124] text-white rounded-full mb-6 shadow-lg"
+            data-testid="badge-seats-warning"
+            animate={{ scale: [1, 1.05, 1] }}
+            transition={{ duration: 2, repeat: Infinity }}
+          >
+            <Sparkles className="w-4 h-4" />
+            <span className="text-sm font-semibold text-center leading-snug">
+              Limited Seats Available
+              <span className="hidden sm:inline"> - </span>
+              <br className="sm:hidden" />
+              {getNextCourseLabel()}
+            </span>
+          </motion.div>
+
+          <h2
+            className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight text-[#012169]"
+            data-testid="text-pricing-headline"
+          >
+            Choose Your Learning Path
+          </h2>
+          <p className="text-xl text-[#31528F] max-w-2xl mx-auto leading-relaxed">
+            Paid plans include 1 year access to materials.
+            </p>
+        </motion.div>
+
+        {/* Pricing Cards */}
+        <div className="grid md:grid-cols-3 gap-8 mt-16">
+          {plans.map((plan, index) => {
+            const IconComponent = plan.icon;
+            const hasBadge = plan.badge || plan.seatsLeft;
+
             return (
-              <article key={plan.key} className={`relative flex flex-col rounded-2xl bg-white p-7 text-brand-blue-dark shadow-2xl ${plan.popular ? "ring-4 ring-brand-red" : ""}`}>
-                {plan.popular && <span className="absolute right-5 top-5 rounded-full bg-brand-red px-3 py-1 text-xs font-bold text-white">Most popular</span>}
-                <div className="text-center">
-                  <span className={`mx-auto grid size-14 place-items-center rounded-2xl text-white ${plan.popular ? "bg-brand-red" : "bg-brand-blue"}`}><Icon className="size-7" aria-hidden="true" /></span>
-                  <h3 className="mt-4 text-2xl font-extrabold">{plan.name}</h3>
-                  <p className="mt-2 min-h-12 text-sm text-brand-blue-muted">{plan.description}</p>
-                  <p className={`mt-4 text-5xl font-extrabold ${plan.popular ? "text-brand-red" : "text-brand-blue"}`}>{plan.price}</p>
-                  <p className="mt-2 text-sm text-brand-blue-muted">{plan.subtitle}</p>
-                </div>
-                <ul className="mb-8 mt-7 flex-1 space-y-3.5">
-                  {plan.features.map((feature) => (
-                    <li key={feature.name} className="flex items-start gap-3 text-sm">
-                      {feature.included
-                        ? <span className={`mt-0.5 inline-grid size-6 shrink-0 place-items-center rounded-full text-white ${plan.popular ? "bg-brand-red" : "bg-brand-blue"}`}><Check className="size-4" aria-hidden="true" /></span>
-                        : <span className="mt-0.5 inline-grid size-6 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-300"><X className="size-4" aria-hidden="true" /></span>}
-                      <span className={feature.included ? "font-semibold" : "text-slate-400"}>
-                        {feature.name}
-                        {feature.note && <span className="mt-1 block text-xs font-normal text-brand-blue-muted">{feature.note}</span>}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                {plan.href
-                  ? <a href={plan.href} target="_blank" rel="noopener noreferrer" className={button}><span className="font-bold">{plan.cta}</span></a>
-                  : <button onClick={() => onSelectPlan?.(plan.name)} className={button}><span className="font-bold">{plan.cta}</span></button>}
-              </article>
+              <motion.div
+                key={index}
+                {...staggerItem(index)}
+                onHoverStart={() => setHoveredPlan(index)}
+                onHoverEnd={() => setHoveredPlan(null)}
+                className="h-full"
+              >
+                <motion.div
+                  className={`relative p-8 flex flex-col bg-white rounded-2xl overflow-hidden ${
+                    plan.featured
+                      ? "shadow-[0px_30px_60px_-12px_rgba(0,0,0,0.25)] ring-2 ring-[#FF8A5C]"
+                      : "shadow-[0px_20px_40px_-12px_rgba(0,0,0,0.15)]"
+                  }`}
+                  style={{ height: "100%" }}
+                  data-testid={`card-plan-${plan.name.toLowerCase()}`}
+                  whileHover={{
+                    y: -12,
+                    transition: { duration: 0.3 },
+                  }}
+                >
+                  {/* Most Popular Badge */}
+                  {plan.badge && (
+                    <motion.div
+                      className="absolute top-4 right-4 z-10"
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.3 }}
+                    >
+                      <div className="bg-gradient-to-r from-[#FF8A5C] to-[#FF7A4C] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                        ⭐ {plan.badge}
+                      </div>
+                    </motion.div>
+                  )}
+
+                  {/* Top gradient bar */}
+                  <motion.div
+                    className={`absolute top-0 left-0 right-0 h-2 bg-linear-to-br ${plan.gradient}`}
+                    animate={
+                      plan.featured
+                        ? {
+                            background: [
+                              `linear-gradient(to right, #FB923C, #EF4444)`,
+                              `linear-gradient(to right, #EF4444, #FB923C)`,
+                              `linear-gradient(to right, #FB923C, #EF4444)`,
+                            ],
+                          }
+                        : {}
+                    }
+                    transition={{ duration: 3, repeat: Infinity }}
+                  />
+
+                  {/* Plan Header */}
+                  <div
+                    className={`text-center ${
+                      hasBadge ? "mb-6 mt-6" : "mb-8 mt-4"
+                    }`}
+                  >
+                    <motion.div
+                      className={`w-16 h-16 mx-auto mb-4 rounded-2xl bg-linear-to-br ${plan.iconColor} flex items-center justify-center shadow-lg`}
+                      whileHover={{ rotate: 360, scale: 1.1 }}
+                      transition={{ duration: 0.6 }}
+                    >
+                      <IconComponent className="w-8 h-8 text-white" />
+                    </motion.div>
+
+                    <h3 className="text-2xl font-bold mb-2 text-[#012169]">
+                      {plan.name}
+                    </h3>
+                    <p className="text-sm text-[#31528F] mb-6 min-h-10">
+                      {plan.description}
+                    </p>
+
+                    <div className="mb-2">
+                      {/* Price Display */}
+                      <div className="flex items-center justify-center gap-3 mb-1 flex-wrap">
+                        <span
+                          className={`text-5xl font-bold bg-linear-to-br ${plan.gradient} bg-clip-text text-transparent`}
+                        >
+                          {plan.price}
+                        </span>
+                      </div>
+                    </div>
+                    <p className="text-sm text-[#31528F] mt-3">
+                      {plan.subtitle}
+                    </p>
+                  </div>
+
+                  {/* Features List - Equal Height */}
+                  <ul className="space-y-4 mb-8 flex-1">
+                    {plan.features.map((feature, featureIndex) => (
+                      <motion.li
+                        key={featureIndex}
+                        className="flex items-start gap-3"
+                        data-testid={`text-feature-${index}-${featureIndex}`}
+                        initial={{ opacity: 0, x: -10 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.5 + featureIndex * 0.05 }}
+                      >
+                        {feature.included ? (
+                          <div
+                            className={`w-6 h-6 rounded-full bg-linear-to-br ${plan.gradient} flex items-center justify-center shrink-0`}
+                          >
+                            <Check className="w-4 h-4 text-white" />
+                          </div>
+                        ) : (
+                          <div className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
+                            <X className="w-4 h-4 text-gray-300" />
+                          </div>
+                        )}
+                        <span
+                          className={`text-sm ${
+                            feature.included
+                              ? "text-[#012169]"
+                              : "text-gray-400"
+                          }`}
+                        >
+                          {feature.name}
+                          {feature.note && (
+                            <span className="block mt-1 text-xs text-[#31528F]">
+                              {feature.note}
+                            </span>
+                          )}
+                        </span>
+                      </motion.li>
+                    ))}
+                  </ul>
+
+                  {/* CTA Button - Fixed at Bottom */}
+                  <motion.a
+                    href={plan.href || "#pricing"}
+                    target={plan.href ? "_blank" : undefined}
+                    rel={plan.href ? "noopener noreferrer" : undefined}
+                    id={`btn-plan-${plan.name.toLowerCase().replace(/\s+/g, "-")}`}
+                    className={`w-full relative block text-center rounded-full py-6 text-base font-semibold text-white overflow-hidden shadow-lg mt-auto`}
+                    onClick={(event) => { if (!plan.href) { event.preventDefault(); onSelectPlan?.(plan.name); } }}
+                    data-testid={`button-select-${plan.name.toLowerCase().replace(/\s+/g, "-")}`}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <motion.div
+                      className={`absolute inset-0 bg-linear-to-br ${plan.buttonGradient || plan.gradient}`}
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.3 }}
+                    />
+                    <motion.div
+                      className="absolute inset-0 bg-linear-to-br from-transparent via-white/30 to-transparent"
+                      initial={{ x: "-100%" }}
+                      whileHover={{ x: "100%" }}
+                      transition={{ duration: 0.6 }}
+                    />
+                    <span className="relative z-10">{plan.cta}</span>
+                  </motion.a>
+                </motion.div>
+              </motion.div>
             );
           })}
         </div>
 
-        <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-white/20 bg-white/10 p-6 text-center">
-          <p className="text-lg font-bold">Multiple Payment Options Available</p>
-          <p className="mt-2 text-sm text-white/75">We accept credit cards, MBWAY (Portugal), Bizum (Spain), and Revolut for your convenience. Choose your preferred payment method during checkout.</p>
-        </div>
-
-        <div className="mt-10 text-center">
-          <div className="inline-flex items-center gap-3 rounded-2xl border-2 border-white bg-white px-6 py-4 text-brand-blue-dark shadow-lg">
-            <ShieldCheck className="size-8 shrink-0 text-brand-blue" aria-hidden="true" />
-            <p className="text-lg font-extrabold">5-day money-back guarantee</p>
+        {/* Payment Methods Notice */}
+        <motion.div
+          className="mt-12 max-w-4xl mx-auto"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
+          <div className="bg-white rounded-2xl p-6 border border-[#D3DDEE] text-center shadow-sm">
+            <p className="text-[#012169] text-lg mb-3 font-semibold">
+              Multiple Payment Options Available
+            </p>
+            <p className="text-[#31528F] text-sm">
+              We accept credit cards, MBWAY (Portugal), Bizum (Spain), and
+              Revolut for your convenience. Choose your preferred payment method
+              during checkout.
+            </p>
           </div>
-          <p className="mt-5 text-sm text-white/75">🔒 Secure payment • 🌟 Join 200+ happy learners</p>
-        </div>
+        </motion.div>
+
+        {/* Bottom Trust Message */}
+        <motion.div
+          className="mt-12 text-center"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.6 }}
+        >
+          <div className="inline-flex items-center gap-3 rounded-2xl border-2 border-[#CE1124] bg-white px-6 py-4 shadow-md">
+            <ShieldCheck className="w-8 h-8 shrink-0 text-[#CE1124]" aria-hidden="true" />
+            <p className="text-lg font-bold text-[#CE1124]">5-day money-back guarantee</p>
+          </div>
+          <p className="mt-5 text-[#31528F] text-sm">
+            🔒 Secure payment • 🌟 Join 200+ happy learners
+          </p>
+        </motion.div>
       </div>
     </section>
   );
