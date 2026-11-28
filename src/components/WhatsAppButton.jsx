@@ -3,18 +3,20 @@ import { MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
-import { WHATSAPP_URL } from "@/lib/whatsapp";
-
 export default function WhatsAppButton() {
   const [isHovered, setIsHovered] = useState(false);
+  
+  // Replace this with your actual WhatsApp number (include country code without + or spaces)
+  const whatsappNumber = "351933292112"; // Example: 351 for Portugal
+  const whatsappMessage = encodeURIComponent("Hi! I'm interested in the English Immersion programme.");
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
   return (
     <motion.a
-      href={WHATSAPP_URL}
+      href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      id="btn-whatsapp"
-      className="fixed bottom-24 right-6 z-50 hidden group md:block"
+      className="fixed bottom-24 right-6 z-50 group"
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ duration: 0.3, delay: 0.5 }}
@@ -31,7 +33,7 @@ export default function WhatsAppButton() {
         transition={{ duration: 0.2 }}
         style={{ pointerEvents: 'none' }}
       >
-        Talk to us on WhatsApp
+        Chat with us on WhatsApp
         <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 rotate-45 w-2 h-2 bg-white" />
       </motion.div>
 

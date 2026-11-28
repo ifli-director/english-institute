@@ -1,8 +1,9 @@
 "use client"
-import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { Star, Quote, Play, ChevronLeft, ChevronRight, Award, TrendingUp } from "lucide-react";
 
 import { motion, AnimatePresence, useInView } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -14,7 +15,6 @@ const fadeInUp = {
 export default function TestimonialsSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0);
-  const [cardsToShow, setCardsToShow] = useState(1);
   // const sectionRef = useRef(null);
   // const isInView = useInView(sectionRef, { once: true });
   // const [isAutoPlaying, setIsAutoPlaying] = useState(true);
@@ -76,6 +76,8 @@ export default function TestimonialsSection() {
     
   ];
 
+  const [cardsToShow, setCardsToShow] = useState(1);
+
   useEffect(() => {
     const updateCards = () => setCardsToShow(window.innerWidth < 768 ? 1 : 3);
     updateCards();
@@ -132,11 +134,11 @@ export default function TestimonialsSection() {
     <section 
     
       id="testimonials" 
-      className="relative py-24 md:py-32 px-6 bg-linear-to-br from-white via-[#F5F6F7] to-white overflow-hidden" 
+      className="relative py-16 md:py-24 px-6 bg-linear-to-br from-white via-[#F5F6F7] to-white overflow-hidden" 
       data-testid="section-testimonials"
     >
       {/* Background decorative elements */}
-      <div className="absolute top-20 right-0 w-96 h-96 bg-[#CE1124]/5 rounded-full blur-3xl" />
+      <div className="absolute top-20 right-0 w-96 h-96 bg-[#012169]/5 rounded-full blur-3xl" />
       <div className="absolute bottom-20 left-0 w-72 h-72 bg-[#CE1124]/5 rounded-full blur-3xl" />
 
       <div className="max-w-6xl mx-auto relative z-10">
@@ -145,10 +147,10 @@ export default function TestimonialsSection() {
           
 
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight text-[#012169]" data-testid="text-testimonials-headline">
-          Join learners from around the world.
+          Join Learners From Around the World
           </h2>
-          <p className="text-xl text-[#2D4B8E] max-w-2xl mx-auto leading-relaxed">
-          Real experiences from learners building confidence through consistent live practice.
+          <p className="text-xl text-[#31528F] max-w-2xl mx-auto leading-relaxed">
+          Real stories from real learners who became confident at speaking English in 10 weeks.
           </p>
         </motion.div>
 
@@ -159,8 +161,9 @@ export default function TestimonialsSection() {
         >
           {/* Navigation Arrows */}
           <motion.button
+            id="btn-testimonials-prev"
             onClick={prevSlide}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1 z-20 w-12 h-12 bg-white border-2 border-[#E3E5E8] rounded-full flex items-center justify-center hover:bg-[#CE1124] hover:border-[#CE1124] hover:text-white transition-all duration-300 shadow-lg md:-translate-x-4"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-20 w-12 h-12 bg-white border-2 border-[#E3E5E8] rounded-full flex items-center justify-center hover:bg-[#012169] hover:border-[#CE1124] hover:text-white transition-all duration-300 shadow-lg"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             aria-label="Previous testimonials"
@@ -169,8 +172,9 @@ export default function TestimonialsSection() {
           </motion.button>
 
           <motion.button
+            id="btn-testimonials-next"
             onClick={nextSlide}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1 z-20 w-12 h-12 bg-white border-2 border-[#E3E5E8] rounded-full flex items-center justify-center hover:bg-[#CE1124] hover:border-[#CE1124] hover:text-white transition-all duration-300 shadow-lg md:translate-x-4"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-20 w-12 h-12 bg-white border-2 border-[#E3E5E8] rounded-full flex items-center justify-center hover:bg-[#012169] hover:border-[#CE1124] hover:text-white transition-all duration-300 shadow-lg"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             aria-label="Next testimonials"
@@ -242,7 +246,7 @@ export default function TestimonialsSection() {
                       {/* Student Info */}
                       <div className="flex items-center gap-4 mb-4 relative z-10">
                         {/* <motion.div 
-                          className="relative w-14 h-14 rounded-full ring-2 ring-[#CE1124]/20 overflow-hidden"
+                          className="relative w-14 h-14 rounded-full ring-2 ring-[#CE1124]/20 overflow-hidden" 
                           data-testid={`avatar-testimonial-${currentIndex + index}`}
                           whileHover={{ scale: 1.1, rotate: 5 }}
                         >
@@ -255,8 +259,8 @@ export default function TestimonialsSection() {
                         </motion.div> */}
                         <div className="flex-1">
                           <p className="font-bold text-base text-[#012169]">{testimonial.name}</p>
-                          {/* <p className="text-sm text-[#2D4B8E]">{testimonial.role}</p>
-                          <p className="text-xs text-[#2D4B8E]">{testimonial.country} {testimonial.location}</p> */}
+                          {/* <p className="text-sm text-[#31528F]">{testimonial.role}</p>
+                          <p className="text-xs text-[#31528F]">{testimonial.country} {testimonial.location}</p> */}
                         </div>
                       </div>
 
@@ -270,7 +274,7 @@ export default function TestimonialsSection() {
                       </motion.div>
 
                       {/* Decorative corner */}
-                      <div className="absolute bottom-0 right-0 w-20 h-20 bg-linear-to-tl from-[#CE1124]/5 to-transparent rounded-tl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      <div className="absolute bottom-0 right-0 w-20 h-20 bg-linear-to-tl from-[#012169]/5 to-transparent rounded-tl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </motion.div>
                   </motion.div>
                 ))}
@@ -283,9 +287,10 @@ export default function TestimonialsSection() {
             {[...Array(maxIndex + 1)].map((_, index) => (
               <motion.button
                 key={index}
+                id={`btn-testimonials-dot-${index}`}
                 onClick={() => goToSlide(index)}
                 className={`h-2 rounded-full transition-all duration-300 ${
-                  currentIndex === index ? 'w-8 bg-[#CE1124]' : 'w-2 bg-[#E3E5E8]'
+                  currentIndex === index ? 'w-8 bg-[#012169]' : 'w-2 bg-[#E3E5E8]'
                 }`}
                 whileHover={{ scale: 1.2 }}
                 whileTap={{ scale: 0.9 }}
@@ -303,8 +308,8 @@ export default function TestimonialsSection() {
           viewport={{ once: true }}
           transition={{ delay: 0.4 }}
         >
-          <p className="text-lg text-[#2D4B8E] mb-4">
-             Your English story can start here.
+          <p className="text-lg text-[#31528F] mb-4">
+             Be our next success story
           </p>
          
         </motion.div>

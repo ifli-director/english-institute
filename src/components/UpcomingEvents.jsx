@@ -1,7 +1,7 @@
 "use client";
-
-import { Calendar, ArrowRight } from "lucide-react";
+import { Calendar, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -12,48 +12,65 @@ const fadeInUp = {
 
 const CALENDAR_URL = "https://luma.com/ifli-languages";
 
-export default function UpcomingEventsSection() {
+export default function UpcomingEvents() {
   return (
     <section
-      id="upcoming-events"
-      className="relative py-24 md:py-32 px-6 bg-gray-50 text-[#012169]"
+    id="upcoming-events"
+      className="relative py-16 md:py-24 px-6 bg-[#F5F6F7] overflow-hidden"
       data-testid="section-upcoming-events"
     >
-      <div className="max-w-4xl mx-auto text-center">
+      <div className="absolute top-20 right-0 w-96 h-96 bg-[#012169]/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-20 left-0 w-72 h-72 bg-[#CE1124]/5 rounded-full blur-3xl" />
+
+      <div className="max-w-4xl mx-auto relative z-10 text-center">
         <motion.div {...fadeInUp}>
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#CE1124]/10 text-[#CE1124] rounded-full mb-6 font-medium text-sm">
-            <Calendar className="w-4 h-4" />
-            <span>Upcoming events</span>
+          <div className="inline-flex items-center gap-2 text-[#CE1124] mb-4">
+            <Calendar className="w-6 h-6" />
+            <span className="text-sm font-semibold uppercase tracking-wider">
+              Upcoming Events
+            </span>
           </div>
-
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight text-[#012169]">
-            Meet IFLI live
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight text-[#012169]">
+            Join Us Live
           </h2>
-          <p className="text-xl text-[#2D4B8E] mb-12 font-medium">
-            Free events, sample classes and Q&amp;A sessions—with no commitment.
+          <p className="text-xl text-[#31528F] mb-10 max-w-2xl mx-auto leading-relaxed">
+            Free events, taster sessions & info calls - no commitment required.
           </p>
+        </motion.div>
 
-          <div className="space-y-6 text-lg text-[#2D4B8E] leading-relaxed text-left max-w-2xl mx-auto mb-12">
-            <p>
-              Not sure whether IFLI is right for you? Join a free event, an open Q&amp;A or a sample English class and experience our approach before you enrol.
-            </p>
-            <p>
-              Browse upcoming events and reserve your place. Capacity is limited.
-            </p>
-          </div>
+        <motion.div
+          className="space-y-6 text-[#012169] text-lg leading-relaxed max-w-2xl mx-auto mb-10"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+        >
+          <p>
+            Not sure if IFLI is right for you? Come experience it for yourself.
+            We regularly host free live events, open Q&A sessions, and English
+            taster classes so you can get a feel for our method before you
+            enrol.
+          </p>
+          <p>
+            Browse upcoming events and save your spot - spaces are limited.
+          </p>
+        </motion.div>
 
-          <motion.a
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <Link
             href={CALENDAR_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-[#CE1124] hover:bg-[#A80D1D] text-white font-semibold rounded-full shadow-lg transition-colors"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.98 }}
-            data-testid="link-calendar"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-[#012169] hover:bg-[#001845] text-white font-semibold rounded-full transition-colors shadow-lg hover:shadow-xl"
           >
-            View the full calendar
-            <ArrowRight className="w-5 h-5" />
-          </motion.a>
+            View the Full Calendar
+            <ExternalLink className="w-5 h-5" />
+          </Link>
         </motion.div>
       </div>
     </section>

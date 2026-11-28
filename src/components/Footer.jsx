@@ -1,24 +1,258 @@
+"use client"
+import { Facebook, Instagram, Youtube, Linkedin, Mail, MapPin, Phone, ArrowUp } from "lucide-react";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, Mail, Phone, Youtube } from "lucide-react";
-import BrandLogo from "./BrandLogo";
-import { WHATSAPP_URL } from "@/lib/whatsapp";
-
-const socials = [
-  [Facebook, "Facebook", "https://web.facebook.com/iflimmersion"],
-  [Instagram, "Instagram", "https://www.instagram.com/iflimmersion/"],
-  [Youtube, "YouTube", "https://www.youtube.com/channel/UC_8Xi94QukzHuN7X4SEMHUA"],
-  [Linkedin, "LinkedIn", "https://www.linkedin.com/in/iflimmersion/"],
-];
 
 export default function Footer() {
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  const handleNewsletterSubmit = (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    setTimeout(() => {
+      console.log('Newsletter signup:', newsletterEmail);
+      setShowSuccess(true);
+      setNewsletterEmail("");
+      setIsSubmitting(false);
+      
+      setTimeout(() => setShowSuccess(false), 3000);
+    }, 1000);
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const socialLinks = [
+    { icon: Facebook, href: "https://web.facebook.com/iflimmersion", label: "Facebook", color: "hover:bg-blue-500" },
+    { icon: Instagram, href: "https://www.instagram.com/iflimmersion/", label: "Instagram", color: "hover:bg-pink-500" },
+    { icon: Youtube, href: "https://www.youtube.com/channel/UC_8Xi94QukzHuN7X4SEMHUA", label: "YouTube", color: "hover:bg-red-500" },
+    { icon: Linkedin, href: "https://www.linkedin.com/company/iflimmersion/", label: "LinkedIn", color: "hover:bg-blue-600" }
+  ];
+
+  const quickLinks = [
+    { label: "About the IFLI Immersion Experiences", href: "#about" },
+    { label: "Benefits", href: "#benefits" },
+    { label: "Pricing", href: "#pricing" },
+    { label: "Testimonials", href: "#testimonials" },
+    { label: "FAQ", href: "#faq" }
+  ];
+
+
+
   return (
-    <footer className="border-t-4 border-brand-red bg-brand-blue-dark px-5 py-14 text-white lg:px-8">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 lg:grid-cols-3">
-        <div><BrandLogo light /><p className="mt-6 max-w-sm leading-7 text-white/70">Live online English learning with experienced facilitators, small groups and a global student community.</p><div className="mt-6 flex gap-2">{socials.map(([Icon, label, href]) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid size-11 place-items-center rounded-full border border-white/20 text-white/80 hover:border-brand-red hover:bg-brand-red hover:text-white"><Icon className="size-5" /></a>)}</div></div>
-        <div><h2 className="font-extrabold">Explore</h2><nav className="mt-5 flex flex-col items-start gap-3" aria-label="Footer navigation">{[["The programme", "#about"], ["Why IFLI", "#benefits"], ["Plans", "#pricing"], ["Student stories", "#testimonials"], ["FAQ", "#faq"]].map(([label, href]) => <a key={href} href={href} className="text-white/70 hover:text-white">{label}</a>)}</nav></div>
-        <div><h2 className="font-extrabold">Contact IFLI</h2><div className="mt-5 space-y-4"><Link href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-white/70 hover:text-white"><Phone className="size-5 text-brand-red" />+351 933 292 112</Link><a href="mailto:info@iflimmersion.com" className="flex items-center gap-3 text-white/70 hover:text-white"><Mail className="size-5 text-brand-red" />info@iflimmersion.com</a></div></div>
+    <footer className="relative bg-linear-to-b from-white to-[#F5F6F7] border-t border-[#E3E5E8]" data-testid="footer">
+      {/* Decorative top wave */}
+      <div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-[#012169] via-[#CE1124] to-[#012169]" />
+
+      <div className="max-w-[75rem] mx-auto px-6 py-16">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
+          {/* Brand Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <motion.div 
+              className="mb-6"
+              whileHover={{ scale: 1.05 }}
+            >
+              <Image
+                src="/ifli-logo-on-light.png"
+                alt="IFLI Languages"
+                width={220}
+                height={91}
+                className="h-14 w-auto"
+              />
+            </motion.div>
+            <p className="text-[#31528F] mb-6 leading-relaxed">
+            Learn English with live online sessions, inspiring English facilitators, and a global community.
+            </p>
+            
+            {/* Social Links */}
+          {/* Social Links */}
+<div className="flex gap-3">
+  {socialLinks.map((social, index) => {
+    const IconComponent = social.icon;
+    return (
+      <motion.div
+        key={social.label}
+        initial={{ opacity: 0, scale: 0 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.1 }}
+        whileHover={{ y: -5 }}
+        whileTap={{ scale: 0.9 }}
+      >
+        <Link
+          href={social.href}
+          aria-label={social.label}
+          className={`block p-3 bg-white border-2 border-[#E3E5E8] rounded-xl transition-all duration-300 ${social.color} hover:text-white hover:border-transparent group`}
+          data-testid={`button-social-${social.label.toLowerCase()}`}
+        >
+          <IconComponent className="w-5 h-5 text-[#012169] group-hover:text-white transition-colors" />
+        </Link>
+      </motion.div>
+    );
+  })}
+</div>
+          </motion.div>
+
+          {/* Quick Links */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <h4 className="font-bold text-lg mb-6 text-[#012169]">Quick Links</h4>
+            <ul className="space-y-3">
+              {quickLinks.map((link, index) => (
+                <motion.li
+                  key={link.href}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + index * 0.05 }}
+                >
+                  <a 
+                    href={link.href} 
+                    className="text-[#31528F] hover:text-[#CE1124] transition-colors flex items-center gap-2 group"
+                    data-testid={`link-${link.label.toLowerCase().replace(/\s+/g, '-')}`}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#E3E5E8] group-hover:bg-[#012169] transition-colors" />
+                    {link.label}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* Contact Info */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <h4 className="font-bold text-lg mb-6 text-[#012169]">Contact Us</h4>
+            <ul className="space-y-4">
+
+{/* PHONE */}
+<motion.li
+  className="flex items-start gap-3"
+  initial={{ opacity: 0, x: -10 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={{ once: true }}
+  transition={{ delay: 0.3 }}
+>
+  <div className="w-10 h-10 rounded-xl bg-[#012169]/10 flex items-center justify-center shrink-0">
+    <Phone className="w-5 h-5 text-[#CE1124]" />
+  </div>
+
+  <Link
+  href="https://wa.me/351933292112"
+  className="text-[#31528F] text-sm hover:text-[#CE1124] transition"
+>
+  +351 933 292 112
+</Link>
+
+</motion.li>
+
+{/* EMAIL */}
+<motion.li
+  className="flex items-start gap-3"
+  initial={{ opacity: 0, x: -10 }}
+  whileInView={{ opacity: 1, x: 0 }}
+  viewport={{ once: true }}
+  transition={{ delay: 0.35 }}
+>
+  <div className="w-10 h-10 rounded-xl bg-[#012169]/10 flex items-center justify-center shrink-0">
+    <Mail className="w-5 h-5 text-[#CE1124]" />
+  </div>
+
+  <Link
+    href="mailto:hello@iflilanguages.com"
+    className="text-[#31528F] text-sm hover:text-[#CE1124] transition"
+  >
+   hello@iflilanguages.com
+  </Link>
+</motion.li>
+</ul>
+          </motion.div>
+    
+        </div>
+
+        {/* Bottom Bar */}
+        <motion.div 
+          className="border-t border-[#E3E5E8] pt-8"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.4 }}
+        >
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center gap-2 text-sm text-[#31528F]">
+              <p>© 2027 IFLI. All rights reserved.</p>
+              <span className="hidden sm:inline">•</span>
+              <Link
+                href="https://www.nextdigits.ma/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 rounded-xl transition-opacity hover:opacity-80"
+              >
+                <Image
+                  src="/nextdigits-logo.png"
+                  alt=""
+                  width={42}
+                  height={27}
+                  className="h-8 w-auto rounded-md"
+                />
+                <span className="flex flex-col items-start leading-none">
+                  <span className="text-sm font-bold tracking-tight text-[#071B3E]">
+                    Next Digits
+                  </span>
+                  <span className="mt-1 text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-[#4C86F7]">
+                    Build · Automate · Scale
+                  </span>
+                </span>
+              </Link>
+            </div>
+            
+            {/* <div className="flex flex-wrap gap-6 text-sm">
+              <a href="#privacy" className="text-[#31528F] hover:text-[#012169] transition-colors" data-testid="link-privacy">
+                Privacy Policy
+              </a>
+              <a href="#terms" className="text-[#31528F] hover:text-[#012169] transition-colors" data-testid="link-terms">
+                Terms of Service
+              </a>
+              <a href="#refund" className="text-[#31528F] hover:text-[#012169] transition-colors" data-testid="link-refund">
+                Refund Policy
+              </a>
+            </div> */}
+          </div>
+        </motion.div>
       </div>
-      <div className="mx-auto mt-12 flex max-w-6xl flex-col gap-3 border-t border-white/15 pt-7 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between"><p>© 2027 IFLI. All rights reserved.</p><p>Website by <a href="https://www.nextdigits.ma/" target="_blank" rel="noopener noreferrer" className="font-semibold text-white/80 hover:text-white">Next Digits</a></p></div>
+
+      {/* Scroll to Top Button */}
+      <motion.button
+        id="btn-scroll-top"
+        onClick={scrollToTop}
+        className="fixed bottom-8 right-8 p-4 bg-linear-to-r from-[#012169] to-[#001845] text-white rounded-full shadow-lg hover:shadow-xl transition-all z-40"
+        initial={{ opacity: 0, scale: 0 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true }}
+        whileHover={{ scale: 1.1, y: -5 }}
+        whileTap={{ scale: 0.9 }}
+      >
+        <ArrowUp className="w-6 h-6" />
+      </motion.button>
     </footer>
   );
 }

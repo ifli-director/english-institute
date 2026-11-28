@@ -12,6 +12,14 @@
   --white: #ffffff;
 }
 
+/* Brand type scale: small text no smaller than 14px, body copy 16px */
+@theme {
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.6;
+}
+
 @theme inline {
   --color-brand-red: var(--brand-red);
   --color-brand-red-dark: var(--brand-red-dark);
@@ -37,7 +45,6 @@ body {
   font-family: var(--font-montserrat), Arial, sans-serif;
 }
 
-button, a, input, textarea, select { font: inherit; }
 
 /*
  * Laptops with Windows display scaling (125-150%) get a browser window of

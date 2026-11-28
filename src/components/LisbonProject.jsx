@@ -1,5 +1,5 @@
 "use client"
-import { ExternalLink, Globe, Users } from "lucide-react";
+import { ExternalLink, Facebook, Globe, Instagram, Linkedin } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,15 +13,15 @@ const fadeInUp = {
 
 export default function LisbonProject() {
   return (
-    <section className="relative py-24 md:py-32 px-6 bg-[#EEF1F9]">
+    <section className="relative py-16 md:py-24 px-6 bg-[#EEF1F9]">
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Header */}
         <motion.div className="text-center mb-16" {...fadeInUp}>
           <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight text-[#012169]">
-            Learning with a wider purpose
+            Supporting Important Causes
           </h2>
-          <p className="text-xl text-[#2D4B8E] max-w-2xl mx-auto leading-relaxed">
-            IFLI is proud to support organisations that create meaningful change in their communities.
+          <p className="text-xl text-[#31528F] max-w-2xl mx-auto leading-relaxed">
+            At IFLI, we&apos;re proud to support organisations making a real difference in communities around the world.
           </p>
         </motion.div>
 
@@ -62,57 +62,58 @@ export default function LisbonProject() {
                   Lisbon Project Association
                 </h3>
 
-                <p className="text-lg text-[#2D4B8E] leading-relaxed mb-8 max-w-2xl mx-auto">
-                  We are proud to contribute to the Lisbon Project Association and its work supporting people building a new life in Lisbon.
+                <p className="text-lg text-[#31528F] leading-relaxed mb-8 max-w-2xl mx-auto">
+                  At IFLI, we are proud to donate to the mission of the Lisbon Project Association.
                 </p>
 
                 <div className="space-y-4 mb-10">
                   <p className="text-base text-[#012169] font-medium">
-                    Learn more about the Lisbon Project and follow its work:
+                    To learn more about the Lisbon Project and their impactful work,<br />
+                    visit their website and follow them on social media:
                   </p>
 
                   {/* Social Links - Centered */}
-                  <div className="flex flex-col items-center gap-3 text-sm text-[#2D4B8E]">
-                    <div className="flex items-center gap-2">
-                      <Globe className="w-4 h-4 text-[#CE1124]" />
+                  <div className="mx-auto flex w-fit max-w-full flex-col items-start gap-3 text-sm text-[#31528F]">
+                    <div className="flex items-start gap-2 text-left">
+                      <Globe className="mt-1 w-4 h-4 shrink-0 text-[#CE1124]" />
                       <a
                         href="https://www.lisbonproject.org"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:underline text-[#9B0E24] transition-colors"
+                        className="break-words hover:underline text-[#A80D1D] transition-colors"
                       >
                         Website: www.lisbonproject.org
                       </a>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Users className="w-4 h-4 text-[#CE1124]" />
+                    <div className="flex items-start gap-2 text-left">
+                      <Instagram className="mt-1 w-4 h-4 shrink-0 text-[#CE1124]" />
                       <a
                         href="https://www.instagram.com/lisbonprojectassociation"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:underline text-[#9B0E24] transition-colors"
+                        className="break-words hover:underline text-[#A80D1D] transition-colors"
                       >
                         Instagram: @lisbonprojectassociation
                       </a>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Users className="w-4 h-4 text-[#CE1124]" />
+                    <div className="flex items-start gap-2 text-left">
+                      <Facebook className="mt-1 w-4 h-4 shrink-0 text-[#CE1124]" />
                       <a
                         href="https://www.facebook.com/lisbonprojectassociation"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:underline text-[#9B0E24] transition-colors"
+                        className="break-words hover:underline text-[#A80D1D] transition-colors"
                       >
                         Facebook: Lisbon Project Association
                       </a>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Users className="w-4 h-4 text-[#CE1124]" />
+                    <div className="flex items-start gap-2 text-left">
+                      <Linkedin className="mt-1 w-4 h-4 shrink-0 text-[#CE1124]" />
                       <a
                         href="https://www.linkedin.com/company/lisbonprojectassociation/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:underline text-[#9B0E24] transition-colors"
+                        className="break-words hover:underline text-[#A80D1D] transition-colors"
                       >
                         LinkedIn: Lisbon Project
                       </a>
@@ -128,19 +129,19 @@ export default function LisbonProject() {
                     rel="noopener noreferrer"
                   >
                     <motion.button
-                      className="group relative px-10 py-5 bg-[#CE1124] text-white rounded-full font-semibold text-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow"
                       id="btn-donate-lisbon"
+                      className="group relative px-10 py-5 bg-linear-to-r from-[#012169] to-[#001845] text-white rounded-full font-semibold text-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow"
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                     >
                       <motion.div
-                        className="absolute inset-0 bg-[#A80D1D]"
+                        className="absolute inset-0 bg-linear-to-r from-[#012169] to-[#001845]"
                         initial={{ x: "-100%" }}
                         whileHover={{ x: 0 }}
                         transition={{ duration: 0.3 }}
                       />
                       <span className="relative z-10 flex items-center justify-center gap-2">
-                        Donate here
+                        Donate Here
                         <ExternalLink className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                       </span>
                     </motion.button>

@@ -95,10 +95,10 @@ export default function Home() {
         <TestimonialsSection />
         <UpcomingEventsSection />
         <LeadMagnetSection />
+        <FinalCTASection onEnrollClick={() => handleEnrollClick()} />
         <Experiences2026Section />
         <FAQSection />
         <LisbonProject />
-        <FinalCTASection onEnrollClick={() => handleEnrollClick()} />
         <Footer />
       </Suspense>
       
