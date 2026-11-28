@@ -8,8 +8,8 @@ export default function BrandLogo({ compact = false }) {
         alt="IFLI Languages"
         width={4650}
         height={1929}
-        sizes={compact ? "112px" : "144px"}
-        className={`w-auto object-contain ${compact ? "h-9 sm:h-10" : "h-12 sm:h-14"}`}
+        sizes={compact ? "160px" : "144px"}
+        className={`w-auto object-contain ${compact ? "h-14 md:h-16" : "h-12 sm:h-14"}`}
         priority
       />
     </span>
