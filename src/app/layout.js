@@ -43,9 +43,9 @@ const jsonLd = {
       coursePrerequisites: "No formal prerequisite; a free level test is available.",
       hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", startDate: COURSE.startDate, endDate: COURSE.endDate, courseWorkload: "PT5H", instructor: { "@type": "Person", name: "IFLI English facilitators", description: "Experienced and qualified English facilitators" } },
       offers: [
-        { "@type": "Offer", category: "Free plan", price: "0", priceCurrency: COURSE.currency, availability: "https://schema.org/InStock", url: `${SITE_URL}#pricing` },
-        { "@type": "Offer", category: "Online plan", price: String(COURSE.onlinePrice), priceCurrency: COURSE.currency, availability: "https://schema.org/InStock", url: `${SITE_URL}#pricing` },
-        { "@type": "Offer", category: "Premium plan", price: String(COURSE.premiumPrice), priceCurrency: COURSE.currency, availability: "https://schema.org/LimitedAvailability", url: `${SITE_URL}#pricing` },
+        { "@type": "Offer", category: "Free Taster", price: "0", priceCurrency: COURSE.currency, availability: "https://schema.org/InStock", url: `${SITE_URL}#pricing` },
+        { "@type": "Offer", category: "Full Experience", price: String(COURSE.onlinePrice), priceCurrency: COURSE.currency, availability: "https://schema.org/InStock", url: `${SITE_URL}#pricing` },
+        { "@type": "Offer", category: "Premium Experience", price: String(COURSE.premiumPrice), priceCurrency: COURSE.currency, availability: "https://schema.org/LimitedAvailability", url: `${SITE_URL}#pricing` },
       ],
     },
     { "@type": "WebSite", "@id": "https://iflimmersion.com/#website", url: "https://iflimmersion.com", name: "IFLI", description: "Live online language immersion programmes", publisher: { "@id": "https://iflimmersion.com/#organization" } },

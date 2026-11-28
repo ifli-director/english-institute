@@ -1,96 +1,124 @@
 "use client";
-import { Check, Minus } from "lucide-react";
+import { Check, Crown, MessageCircle, ShieldCheck, Sparkles, X, Zap } from "lucide-react";
 import { COURSE, SAMPLE_CLASSROOM_URL } from "@/lib/site";
 
-const groups = [
-  {
-    title: "Included in every plan",
-    rows: [
-      { label: "Free English level test", free: true, online: true, premium: true },
-      { label: "Google Classroom", free: "Sample", online: true, premium: true, sample: true },
-      { label: "A taste of the digital library", free: "Sample", online: true, premium: true, sample: true },
-    ],
-  },
-  {
-    title: "Included in Online and Premium",
-    rows: [
-      { label: "10 weeks, Monday to Friday, 50 hours of live classes", free: false, online: true, premium: true },
-      { label: "Small live groups: 4–10 participants", free: false, online: true, premium: true },
-      { label: "Class recordings with meeting and chat transcripts", free: "Sample", online: true, premium: true, sample: true },
-      { label: "Google Calendar and weekly group recap", free: false, online: true, premium: true },
-      { label: "Student WhatsApp group", free: false, online: true, premium: true },
-      { label: "10% off your next course", free: false, online: true, premium: true },
-    ],
-  },
-  {
-    title: "Included in Premium only",
-    rows: [
-      { label: "Two individual 30-minute sessions with an IFLI teacher", free: false, online: false, premium: true },
-      { label: "30-minute progress check-in with your teacher in week 5", free: false, online: false, premium: true },
-      { label: "Extra weekend practice with answer keys", free: false, online: false, premium: true },
-      { label: "Private classes for €30/hour instead of €35/hour", free: false, online: false, premium: true },
-    ],
-  },
-];
-
 const plans = [
-  { key: "free", name: "Free", price: "€0", description: "Try the IFLI learning experience before you enrol.", cta: "Open the sample classroom" },
-  { key: "online", name: "Online", price: `€${COURSE.onlinePrice}`, description: "The complete live group programme.", cta: "Choose Online", popular: true },
-  { key: "premium", name: "Premium", price: `€${COURSE.premiumPrice}`, description: "The live programme plus personal teacher support.", cta: "Choose Premium" },
+  {
+    key: "free",
+    name: "Free Taster",
+    price: "Free",
+    subtitle: "All levels • No payment needed",
+    description: "Get a feel for IFLI and take your first steps",
+    icon: Zap,
+    cta: "Get Started",
+    href: SAMPLE_CLASSROOM_URL,
+    features: [
+      { name: "Level assessment & feedback", included: true },
+      { name: "Sample Google Classroom", included: true },
+      { name: "Sample class recordings", included: true },
+      { name: "Sample digital library", included: true },
+      { name: "WhatsApp Community", included: true },
+    ],
+  },
+  {
+    key: "full",
+    name: "Full Experience",
+    price: `€${COURSE.onlinePrice}`,
+    subtitle: "All levels • 1 year access",
+    description: "The complete online live learning experience",
+    icon: MessageCircle,
+    cta: "Enrol Now",
+    popular: true,
+    features: [
+      { name: "Level assessment & feedback", included: true },
+      { name: "50hs of live online sessions", included: true },
+      { name: "50hs of session recordings", included: true },
+      { name: "Full Digital Library", included: true },
+      { name: "Exclusive WhatsApp Community", included: true },
+      { name: "Additional 1-1 support included", included: false },
+    ],
+  },
+  {
+    key: "premium",
+    name: "Premium Experience",
+    price: `€${COURSE.premiumPrice}`,
+    subtitle: "All levels • 1 year access",
+    description: "Maximum results with 1-on-1 support",
+    icon: Crown,
+    cta: "Go Premium",
+    features: [
+      { name: "Level assessment & feedback", included: true },
+      { name: "50hs of live online sessions", included: true },
+      { name: "50hs of session recordings", included: true },
+      { name: "Full Digital Library", included: true },
+      { name: "Exclusive WhatsApp Community", included: true },
+      { name: "Additional 1-1 support included*", included: true, note: "*4 × 30-min or 2 × 1-hour private sessions included" },
+    ],
+  },
 ];
-
-const support = [
-  { name: "Private class with an IFLI teacher", detail: "A focused 60-minute one-to-one lesson. Premium learners pay €30.", price: "€35" },
-  { name: "10-hour private class pack", detail: "Ten 60-minute lessons, valid for four months.", price: "€300" },
-  { name: "One hour with Giselle", detail: "Strategy, exam preparation or a specific challenge, followed by a written summary and clear goals. Four appointments available per week.", price: "€70" },
-  { name: "Personalised Learning Roadmap", detail: "A 30-minute strategy session before the course, a written roadmap and goals, plus a 30-minute mid-course check-in. Limited to 10 people per cohort.", price: "€120" },
-];
-
-function Value({ value }) {
-  if (value === true) return <span className="inline-grid size-7 place-items-center rounded-full bg-brand-blue text-white" aria-label="Included"><Check className="size-4" aria-hidden="true" /></span>;
-  if (value === "Sample") return <a href={SAMPLE_CLASSROOM_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-brand-red underline decoration-2 underline-offset-4">Sample</a>;
-  return <span className="inline-grid size-7 place-items-center text-slate-400" aria-label="Not included"><Minus className="size-4" aria-hidden="true" /></span>;
-}
 
 export default function PricingSection({ onSelectPlan }) {
-  const choose = (plan) => plan.key === "free" ? window.open(SAMPLE_CLASSROOM_URL, "_blank", "noopener,noreferrer") : onSelectPlan(plan.name);
   return (
     <section id="pricing" className="bg-brand-blue-dark px-5 py-20 text-white sm:py-24 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid gap-6 border-b border-white/20 pb-10 lg:grid-cols-[1fr_.8fr] lg:items-end">
-          <div><p className="font-bold text-white/75">Plans and pricing</p><h2 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl">Choose the support that fits your English goals.</h2></div>
-          <p className="max-w-xl text-white/75 lg:justify-self-end">Cohort: {COURSE.displayDates}. The free plan gives you a genuine sample; Online and Premium include the full 10-week live experience.</p>
+      <div className="mx-auto max-w-6xl">
+        <div className="text-center">
+          <p className="inline-flex flex-col items-center gap-1 rounded-full bg-brand-red px-5 py-2 text-sm font-bold text-white sm:flex-row sm:gap-2">
+            <span className="inline-flex items-center gap-2"><Sparkles className="size-4" aria-hidden="true" />Limited Seats Available</span>
+            <span className="hidden sm:inline" aria-hidden="true">-</span>
+            <span>{COURSE.displayDates}</span>
+          </p>
+          <h2 className="mt-6 text-4xl font-extrabold tracking-[-0.04em] sm:text-5xl">Choose Your Learning Path</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/75">Paid plans include 1 year access to materials.</p>
         </div>
 
-        <div className="mt-10 grid gap-4 md:hidden">
-          {plans.map((plan) => <article key={plan.key} className={`rounded-2xl bg-white p-6 text-brand-blue-dark ${plan.popular ? "border-4 border-brand-red" : "border border-line"}`}>
-            {plan.popular && <p className="mb-4 inline-flex rounded-full bg-brand-red px-3 py-1 text-xs font-bold text-white">Most popular</p>}
-            <div className="flex items-end justify-between gap-4"><h3 className="text-2xl font-extrabold">{plan.name}</h3><p className="text-3xl font-extrabold text-brand-blue">{plan.price}</p></div>
-            <p className="mt-3 text-sm text-brand-blue-muted">{plan.description}</p>
-            <div className="mt-6 space-y-5">{groups.map((group) => <div key={group.title}><h4 className="border-b border-line pb-2 text-sm font-extrabold text-brand-red">{group.title}</h4><ul className="mt-3 space-y-3">{group.rows.map((row) => <li key={row.label} className="flex items-start gap-3 text-sm"><Value value={row[plan.key]} /><span>{row.label}</span></li>)}</ul></div>)}</div>
-            <button onClick={() => choose(plan)} className={`mt-7 min-h-12 w-full rounded-full px-5 font-bold ${plan.popular ? "bg-brand-red text-white" : "bg-brand-blue text-white"}`}>{plan.cta}</button>
-          </article>)}
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {plans.map((plan) => {
+            const Icon = plan.icon;
+            const button = `relative mt-auto inline-flex min-h-12 w-full items-center justify-center rounded-full px-5 font-bold text-white transition-colors ${plan.popular ? "bg-brand-red hover:bg-brand-red-dark" : "bg-brand-blue hover:bg-brand-blue-dark"}`;
+            return (
+              <article key={plan.key} className={`relative flex flex-col rounded-2xl bg-white p-7 text-brand-blue-dark shadow-2xl ${plan.popular ? "ring-4 ring-brand-red" : ""}`}>
+                {plan.popular && <span className="absolute right-5 top-5 rounded-full bg-brand-red px-3 py-1 text-xs font-bold text-white">Most popular</span>}
+                <div className="text-center">
+                  <span className={`mx-auto grid size-14 place-items-center rounded-2xl text-white ${plan.popular ? "bg-brand-red" : "bg-brand-blue"}`}><Icon className="size-7" aria-hidden="true" /></span>
+                  <h3 className="mt-4 text-2xl font-extrabold">{plan.name}</h3>
+                  <p className="mt-2 min-h-12 text-sm text-brand-blue-muted">{plan.description}</p>
+                  <p className={`mt-4 text-5xl font-extrabold ${plan.popular ? "text-brand-red" : "text-brand-blue"}`}>{plan.price}</p>
+                  <p className="mt-2 text-sm text-brand-blue-muted">{plan.subtitle}</p>
+                </div>
+                <ul className="mb-8 mt-7 flex-1 space-y-3.5">
+                  {plan.features.map((feature) => (
+                    <li key={feature.name} className="flex items-start gap-3 text-sm">
+                      {feature.included
+                        ? <span className={`mt-0.5 inline-grid size-6 shrink-0 place-items-center rounded-full text-white ${plan.popular ? "bg-brand-red" : "bg-brand-blue"}`}><Check className="size-4" aria-hidden="true" /></span>
+                        : <span className="mt-0.5 inline-grid size-6 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-300"><X className="size-4" aria-hidden="true" /></span>}
+                      <span className={feature.included ? "font-semibold" : "text-slate-400"}>
+                        {feature.name}
+                        {feature.note && <span className="mt-1 block text-xs font-normal text-brand-blue-muted">{feature.note}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                {plan.href
+                  ? <a href={plan.href} target="_blank" rel="noopener noreferrer" className={button}><span className="font-bold">{plan.cta}</span></a>
+                  : <button onClick={() => onSelectPlan?.(plan.name)} className={button}><span className="font-bold">{plan.cta}</span></button>}
+              </article>
+            );
+          })}
         </div>
 
-        <div className="mt-10 hidden overflow-hidden rounded-2xl bg-white text-brand-blue-dark shadow-2xl md:block">
-          <table className="w-full table-fixed border-collapse">
-            <caption className="sr-only">Comparison of Free, Online and Premium IFLI English plans</caption>
-            <thead><tr><th scope="col" className="w-[43%] p-6 text-left text-xl">What you receive</th>{plans.map((plan) => <th scope="col" key={plan.key} className={`p-6 text-center ${plan.popular ? "bg-brand-red-pale" : ""}`}>{plan.popular && <span className="mb-2 inline-flex rounded-full bg-brand-red px-3 py-1 text-xs text-white">Most popular</span>}<span className="block text-xl font-extrabold">{plan.name}</span><span className="mt-2 block text-3xl font-extrabold text-brand-blue">{plan.price}</span><button onClick={() => choose(plan)} className={`mt-4 min-h-11 rounded-full px-5 text-sm font-bold text-white ${plan.popular ? "bg-brand-red" : "bg-brand-blue"}`}>{plan.cta}</button></th>)}</tr></thead>
-            <tbody>{groups.map((group) => <FragmentGroup key={group.title} group={group} />)}</tbody>
-          </table>
+        <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-white/20 bg-white/10 p-6 text-center">
+          <p className="text-lg font-bold">Multiple Payment Options Available</p>
+          <p className="mt-2 text-sm text-white/75">We accept credit cards, MBWAY (Portugal), Bizum (Spain), and Revolut for your convenience. Choose your preferred payment method during checkout.</p>
         </div>
 
-        <section className="mt-16 rounded-2xl bg-white p-5 text-brand-blue-dark sm:p-8">
-          <h3 className="text-2xl font-extrabold sm:text-3xl">Personal support: add to any plan or book on its own</h3>
-          <p className="mt-2 text-brand-blue-muted">Choose one option or combine them. No course plan is required.</p>
-          <div className="mt-7 divide-y divide-line border-y border-line">{support.map((item) => <div key={item.name} className="grid gap-3 py-6 sm:grid-cols-[1fr_auto] sm:gap-8"><div><h4 className="font-extrabold">{item.name}</h4><p className="mt-2 max-w-4xl text-sm leading-6 text-brand-blue-muted">{item.detail}</p></div><p className="text-xl font-extrabold text-brand-red sm:text-right">{item.price}</p></div>)}</div>
-          <button onClick={() => onSelectPlan("Personal support")} className="mt-7 min-h-12 rounded-full bg-brand-red px-7 font-bold text-white hover:bg-brand-red-dark">Ask about personal support</button>
-        </section>
+        <div className="mt-10 text-center">
+          <div className="inline-flex items-center gap-3 rounded-2xl border-2 border-white bg-white px-6 py-4 text-brand-blue-dark shadow-lg">
+            <ShieldCheck className="size-8 shrink-0 text-brand-blue" aria-hidden="true" />
+            <p className="text-lg font-extrabold">5-day money-back guarantee</p>
+          </div>
+          <p className="mt-5 text-sm text-white/75">🔒 Secure payment • 🌟 Join 200+ happy learners</p>
+        </div>
       </div>
     </section>
   );
-}
-
-function FragmentGroup({ group }) {
-  return <><tr><th colSpan="4" className="border-y border-line bg-surface px-6 py-3 text-left text-sm font-extrabold text-brand-red">{group.title}</th></tr>{group.rows.map((row) => <tr key={row.label} className="border-b border-line last:border-b-0"><th scope="row" className="px-6 py-4 text-left text-sm font-semibold">{row.label}</th>{plans.map((plan) => <td key={plan.key} className={`px-4 py-4 text-center ${plan.popular ? "bg-brand-red-pale" : ""}`}><Value value={row[plan.key]} /></td>)}</tr>)}</>;
 }
